@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
        1. PAYMENT SETTINGS
     ===================================== */
 
-    const PAYMENT_FORM_ENDPOINT = "";
+    const PAYMENT_FORM_ENDPOINT = "https://formspree.io/f/mljneeyy";
 
     const BTC_WALLET_ADDRESS =
         "bc1qqk50lap6aygnkkwxqvnyjdw7k2n0h0rjex9l0n";
