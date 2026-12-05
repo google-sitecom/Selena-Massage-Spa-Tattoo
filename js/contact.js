@@ -1,4 +1,3 @@
-
 /* =========================================
    SELENA MASSAGE SPA
    CONTACT.JS — PART 1
@@ -30,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
        FORMSPREE SETTINGS
     ===================================== */
 
-    const FORM_ENDPOINT = "";
+    const FORM_ENDPOINT = "https://formspree.io/f/xyejyyar";
 
 
     /* =====================================
