@@ -1,6 +1,7 @@
 /* =========================================
    SELENA MASSAGE SPA WITH TATTOO
    PAYMENT.JS — COMPLETE CORRECTED VERSION
+   Bitcoin + Gift Card + Educational Card Demo
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -9,13 +10,14 @@ document.addEventListener("DOMContentLoaded", function () {
        1. PAYMENT SETTINGS
     ===================================== */
 
-    const PAYMENT_FORM_ENDPOINT = "https://formspree.io/f/mljneeyy";
+    const PAYMENT_FORM_ENDPOINT =
+        "https://formspree.io/f/mljneeyy";
 
     const BTC_WALLET_ADDRESS =
         "bc1qqk50lap6aygnkkwxqvnyjdw7k2n0h0rjex9l0n";
 
-    // const TELEGRAM_LINK = "https://t.me/sselena_spa_and_massage";
-    const TELEGRAM_LINK = "https://t.me/therapist016";
+    const TELEGRAM_LINK =
+        "https://t.me/therapist016";
 
     const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
@@ -23,10 +25,17 @@ document.addEventListener("DOMContentLoaded", function () {
        2. GET HTML ELEMENTS
     ===================================== */
 
-    const paymentForm = document.getElementById("payment-form");
-    const paymentMethod = document.getElementById("payment-method");
-    const paymentMessage = document.getElementById("payment-message");
-    const paymentSubmit = document.getElementById("payment-submit");
+    const paymentForm =
+        document.getElementById("payment-form");
+
+    const paymentMethod =
+        document.getElementById("payment-method");
+
+    const paymentMessage =
+        document.getElementById("payment-message");
+
+    const paymentSubmit =
+        document.getElementById("payment-submit");
 
     const transactionReference =
         document.getElementById("transaction-reference");
@@ -37,9 +46,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const paymentStatus =
         document.getElementById("payment-status");
 
-    const btcDetails = document.getElementById("btc-details");
-    const usdtDetails = document.getElementById("usdt-details");
-    const cardDetails = document.getElementById("card-details");
+    const btcDetails =
+        document.getElementById("btc-details");
+
+    const usdtDetails =
+        document.getElementById("usdt-details");
+
+    const cardDetails =
+        document.getElementById("card-details");
+
+    const giftCardDetails =
+        document.getElementById("gift-card-details");
 
     const btcWalletAddress =
         document.getElementById("btc-wallet-address");
@@ -59,17 +76,40 @@ document.addEventListener("DOMContentLoaded", function () {
     const telegramButton =
         document.getElementById("telegram-payment-button");
 
+    /* CARD DEMO ELEMENTS */
+
+    const demoName =
+        document.getElementById("demo-card-name");
+
+    const demoNumber =
+        document.getElementById("demo-card-number");
+
+    const demoExpiry =
+        document.getElementById("demo-card-expiry");
+
+    const demoCvv =
+        document.getElementById("demo-card-cvv");
+
+    const demoPayButton =
+        document.getElementById("demo-card-pay-button");
+
+    const demoPreviewName =
+        document.getElementById("demo-card-preview-name");
+
+    const demoPreviewNumber =
+        document.getElementById("demo-card-preview-number");
+
+    const demoPreviewExpiry =
+        document.getElementById("demo-card-preview-expiry");
+
     /* =====================================
        3. CHECK REQUIRED ELEMENTS
     ===================================== */
 
-    if (!paymentForm) {
-        console.error("Payment form was not found.");
-        return;
-    }
-
-    if (!paymentMethod) {
-        console.error("Payment method selector was not found.");
+    if (!paymentForm || !paymentMethod) {
+        console.error(
+            "Payment form or payment method selector was not found."
+        );
         return;
     }
 
@@ -118,22 +158,22 @@ document.addEventListener("DOMContentLoaded", function () {
     setValue("payment-customer-email", savedEmail);
 
     setValue(
-    "payment-amount",
-    Number.isFinite(bookingAmount) && bookingAmount > 0
-        ? bookingAmount.toString()
-        : ""
-);
+        "payment-amount",
+        Number.isFinite(bookingAmount) && bookingAmount > 0
+            ? bookingAmount.toString()
+            : ""
+    );
 
     setText("summary-booking-reference", savedReference);
     setText("summary-customer-name", savedName);
     setText("summary-customer-email", savedEmail);
 
     setText(
-    "summary-booking-amount",
-    Number.isFinite(bookingAmount) && bookingAmount > 0
-        ? bookingAmount.toString()
-        : "Not available"
-);
+        "summary-booking-amount",
+        Number.isFinite(bookingAmount) && bookingAmount > 0
+            ? bookingAmount.toString()
+            : "Not available"
+    );
 
     if (btcWalletAddress) {
         btcWalletAddress.textContent = BTC_WALLET_ADDRESS;
@@ -148,7 +188,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!paymentMessage) return;
 
         paymentMessage.textContent = message;
-        paymentMessage.className = "payment-message " + type;
+        paymentMessage.className =
+            "payment-message " + type;
+
         paymentMessage.hidden = false;
     }
 
@@ -158,20 +200,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updatePaymentDetails() {
 
-        const selectedMethod = paymentMethod.value
-            .trim()
-            .toLowerCase();
+        const selected =
+            paymentMethod.value.trim().toLowerCase();
 
         if (btcDetails) {
-            btcDetails.hidden = selectedMethod !== "bitcoin";
+            btcDetails.hidden = selected !== "bitcoin";
         }
 
         if (usdtDetails) {
-            usdtDetails.hidden = selectedMethod !== "usdt";
+            usdtDetails.hidden = selected !== "usdt";
         }
 
         if (cardDetails) {
-            cardDetails.hidden = selectedMethod !== "card";
+            cardDetails.hidden = selected !== "card";
+        }
+
+        if (paymentMethod.value === "Card") {
+    window.location.href = "card-lab.html";
+    return;
+    }
+
+        if (giftCardDetails) {
+            giftCardDetails.hidden = selected !== "gift card";
+        }
+
+        if (paymentSubmit) {
+            paymentSubmit.hidden = selected === "card";
+        }
+
+        if (transactionReference) {
+
+            transactionReference.required =
+                selected !== "card";
+
+            transactionReference.disabled =
+                selected === "card";
+        }
+
+        if (proofSection) {
+            proofSection.hidden = true;
+        }
+
+        if (paymentMessage) {
+            paymentMessage.hidden = true;
         }
     }
 
@@ -190,32 +261,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!btcWalletAddress) return;
 
-        const wallet = btcWalletAddress.textContent.trim();
-
-        if (!wallet) return;
+        const wallet =
+            btcWalletAddress.textContent.trim();
 
         try {
 
-            if (navigator.clipboard && window.isSecureContext) {
+            if (
+                navigator.clipboard &&
+                window.isSecureContext
+            ) {
 
                 await navigator.clipboard.writeText(wallet);
 
             } else {
 
-                const temporaryInput =
+                const temp =
                     document.createElement("textarea");
 
-                temporaryInput.value = wallet;
-                temporaryInput.style.position = "fixed";
-                temporaryInput.style.opacity = "0";
+                temp.value = wallet;
+                temp.style.position = "fixed";
+                temp.style.opacity = "0";
 
-                document.body.appendChild(temporaryInput);
+                document.body.appendChild(temp);
 
-                temporaryInput.select();
+                temp.select();
 
-                const copied = document.execCommand("copy");
+                const copied =
+                    document.execCommand("copy");
 
-                temporaryInput.remove();
+                temp.remove();
 
                 if (!copied) {
                     throw new Error("Copy command failed.");
@@ -239,6 +313,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (copyWalletButton) {
+
         copyWalletButton.addEventListener(
             "click",
             copyWalletAddress
@@ -304,27 +379,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (proofPreview) {
 
-                proofPreviewUrl = URL.createObjectURL(file);
+                proofPreviewUrl =
+                    URL.createObjectURL(file);
 
-                const previewImage =
+                const image =
                     document.createElement("img");
 
-                previewImage.src = proofPreviewUrl;
-                previewImage.alt = "Payment screenshot preview";
+                image.src = proofPreviewUrl;
+                image.alt = "Payment screenshot preview";
 
-                previewImage.style.maxWidth = "100%";
-                previewImage.style.height = "auto";
-                previewImage.style.borderRadius = "10px";
+                image.style.maxWidth = "100%";
+                image.style.height = "auto";
+                image.style.borderRadius = "10px";
 
-                const previewText =
+                const caption =
                     document.createElement("p");
 
-                previewText.textContent =
+                caption.textContent =
                     "Selected screenshot: " + file.name;
 
-                proofPreview.appendChild(previewImage);
-                proofPreview.appendChild(previewText);
-
+                proofPreview.append(image, caption);
                 proofPreview.hidden = false;
             }
         });
@@ -338,30 +412,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         telegramButton.href = TELEGRAM_LINK;
 
-        telegramButton.addEventListener("click", function (event) {
+        telegramButton.addEventListener(
+            "click",
+            function (event) {
 
-            if (!selectedProofFile) {
+                if (!selectedProofFile) {
 
-                event.preventDefault();
+                    event.preventDefault();
 
-                showPaymentMessage(
-                    "Please choose your payment screenshot first, then open Telegram.",
-                    "error"
-                );
+                    showPaymentMessage(
+                        "Please choose your payment screenshot first, then open Telegram.",
+                        "error"
+                    );
 
-                if (proofInput) {
-                    proofInput.focus();
+                    if (proofInput) {
+                        proofInput.focus();
+                    }
                 }
-
-                return;
             }
-
-            /*
-               Telegram opens separately.
-               Customer must manually attach
-               and send the screenshot.
-            */
-        });
+        );
     }
 
     /* =====================================
@@ -391,242 +460,592 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =====================================
-       12. CHECK PAYMENT METHOD
+       12. CARD DEMO LIVE PREVIEW
     ===================================== */
 
-    function validatePaymentMethod() {
+    function keepDigitsOnly(input, maxLength) {
 
-        const selectedMethod = paymentMethod.value
-            .trim()
-            .toLowerCase();
+        if (!input) return;
 
-        if (selectedMethod === "bitcoin") {
-            return true;
-        }
+        input.value = input.value
+            .replace(/\D/g, "")
+            .slice(0, maxLength);
+    }
 
-        if (selectedMethod === "usdt") {
+    // Cardholder name preview.
 
-            showPaymentMessage(
-                "USDT payments are not available yet.",
-                "error"
-            );
+    if (demoName) {
 
-            return false;
-        }
+        demoName.addEventListener("input", function () {
 
-        if (selectedMethod === "card") {
+            demoName.value = demoName.value
+                .replace(/[^a-zA-Z ]/g, "")
+                .slice(0, 40);
 
-            showPaymentMessage(
-                "Card payments are not available yet.",
-                "error"
-            );
+            if (demoPreviewName) {
 
-            return false;
-        }
-        
-        if (selectedMethod === "gift card") {
-            return true;
-        }
+                demoPreviewName.textContent =
+                    demoName.value.trim().toUpperCase() ||
+                    "TEST CUSTOMER";
+            }
+        });
+    }
 
-        showPaymentMessage(
-            "Please select a valid payment method.",
-            "error"
-        );
+    // Card number preview: display masked digits only.
 
-        return false;
+    if (demoNumber) {
+
+        demoNumber.addEventListener("input", function () {
+
+            keepDigitsOnly(demoNumber, 16);
+
+            const digits = demoNumber.value;
+
+            if (demoPreviewNumber) {
+
+                if (digits.length === 0) {
+
+                    demoPreviewNumber.textContent =
+                        "**** **** **** 4242";
+
+                } else {
+
+                    const lastFour = digits.slice(-4);
+
+                    demoPreviewNumber.textContent =
+                        "**** **** **** " +
+                        lastFour.padStart(4, "*");
+                }
+            }
+        });
+    }
+
+    // Expiry input is four digits: MMYY.
+    // Preview displays it as MM/YY.
+
+    if (demoExpiry) {
+
+        demoExpiry.addEventListener("input", function () {
+
+            keepDigitsOnly(demoExpiry, 4);
+
+            const digits = demoExpiry.value;
+
+            if (demoPreviewExpiry) {
+
+                if (digits.length === 0) {
+
+                    demoPreviewExpiry.textContent = "12/30";
+
+                } else if (digits.length <= 2) {
+
+                    demoPreviewExpiry.textContent = digits;
+
+                } else {
+
+                    demoPreviewExpiry.textContent =
+                        digits.slice(0, 2) +
+                        "/" +
+                        digits.slice(2);
+                }
+            }
+        });
+    }
+
+    // CVV: maximum three digits.
+
+    if (demoCvv) {
+
+        demoCvv.addEventListener("input", function () {
+            keepDigitsOnly(demoCvv, 3);
+        });
     }
 
     /* =====================================
-       13. SUBMIT PAYMENT DETAILS
+       13. EDUCATIONAL CARD DEMO
+    ===================================== */
+
+    let cardDemoSubmitting = false;
+
+    if (demoPayButton) {
+
+        demoPayButton.addEventListener(
+            "click",
+            async function () {
+
+                if (cardDemoSubmitting) return;
+
+                if (
+                    paymentMethod.value.trim().toLowerCase() !== "card"
+                ) {
+
+                    showPaymentMessage(
+                        "Please select Card as your payment method first.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (!bookingInformationIsValid()) return;
+
+                if (
+                    !paymentAgreement ||
+                    !paymentAgreement.checked
+                ) {
+
+                    showPaymentMessage(
+                        "Please confirm the payment information before continuing.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                // These are fictional demonstration values only.
+
+                const name =
+                    (demoName?.value || "")
+                        .trim()
+                        .toUpperCase();
+
+                const number =
+                    (demoNumber?.value || "")
+                        .replace(/\D/g, "");
+
+                const expiry =
+                    (demoExpiry?.value || "")
+                        .replace(/\D/g, "");
+
+                const cvv =
+                    (demoCvv?.value || "")
+                        .replace(/\D/g, "");
+
+                if (
+                    name !== "TEST CUSTOMER" ||
+                    number !== "4242424242424242" ||
+                    expiry !== "1230" ||
+                    cvv !== "123"
+                ) {
+
+                    showPaymentMessage(
+                        "For this educational demo, enter the fictional values shown in the demo instructions.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                cardDemoSubmitting = true;
+
+                demoPayButton.disabled = true;
+                demoPayButton.textContent = "Submitting demo...";
+
+                showPaymentMessage(
+                    "Submitting your educational test record...",
+                    "success"
+                );
+
+                /*
+                  IMPORTANT:
+                  The entered card fields are NOT included
+                  in this FormData.
+
+                  Only fixed demonstration information
+                  is sent to the demo Formspree endpoint.
+                */
+
+                const demoData = new FormData();
+
+                demoData.set(
+                    "_subject",
+                    "Selena Spa — Educational Card Demo Submission"
+                );
+
+                demoData.set(
+                    "booking_reference",
+                    savedReference
+                );
+
+                demoData.set(
+                    "customer_name",
+                    savedName
+                );
+
+                demoData.set(
+                    "customer_email",
+                    savedEmail
+                );
+
+                demoData.set(
+                    "payment_amount",
+                    bookingAmount.toString()
+                );
+
+                demoData.set(
+                    "payment_method",
+                    "Card — Educational Demo Only"
+                );
+
+                demoData.set(
+                    "cardholder_name",
+                    "TEST CUSTOMER (DEMO)"
+                );
+
+                demoData.set(
+                    "card_number",
+                    "**** **** **** 4242 (fixed demo label)"
+                );
+
+                demoData.set(
+                    "card_expiry",
+                    "12/30 (fixed demo label)"
+                );
+
+                demoData.set(
+                    "card_cvv",
+                    "Not collected or transmitted"
+                );
+
+                demoData.set(
+                    "payment_status",
+                    "DEMO ONLY — no real payment processed"
+                );
+
+                demoData.set(
+                    "submitted_at",
+                    new Date().toISOString()
+                );
+
+                try {
+
+                    const response = await fetch(
+                        CARD_DEMO_ENDPOINT,
+                        {
+                            method: "POST",
+                            body: demoData,
+                            headers: {
+                                "Accept": "application/json"
+                            }
+                        }
+                    );
+
+                    let result = {};
+
+                    try {
+                        result = await response.json();
+                    } catch (error) {
+                        result = {};
+                    }
+
+                    if (!response.ok) {
+
+                        const detail =
+                            result.errors?.map(
+                                item => item.message
+                            ).join(", ");
+
+                        throw new Error(
+                            detail ||
+                            "The demo record could not be submitted. Please try again."
+                        );
+                    }
+
+                    if (paymentStatus) {
+
+                        paymentStatus.value =
+                            "Demo only — no real payment processed";
+                    }
+
+                    showPaymentMessage(
+                        "Demo record submitted successfully. No real payment was made.",
+                        "success"
+                    );
+
+                    demoPayButton.textContent =
+                        "Demo Submitted Successfully";
+
+                    if (proofSection) {
+                        proofSection.hidden = true;
+                    }
+
+                } catch (error) {
+
+                    console.error(
+                        "Card demo submission error:",
+                        error
+                    );
+
+                    showPaymentMessage(
+                        error.message ||
+                        "Could not submit the demo record. Please try again.",
+                        "error"
+                    );
+
+                    cardDemoSubmitting = false;
+
+                    demoPayButton.disabled = false;
+
+                    demoPayButton.textContent =
+                        "Pay Now — Demo";
+                }
+            }
+        );
+    }
+
+    /* =====================================
+       14. BITCOIN / GIFT CARD SUBMISSION
     ===================================== */
 
     let paymentSubmitting = false;
 
-    paymentForm.addEventListener("submit", async function (event) {
+    paymentForm.addEventListener(
+        "submit",
+        async function (event) {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        if (paymentSubmitting) return;
+            if (paymentSubmitting) return;
 
-        if (!paymentForm.reportValidity()) {
-            return;
-        }
+            const method =
+                paymentMethod.value.trim().toLowerCase();
 
-        if (!bookingInformationIsValid()) {
-            return;
-        }
+            if (method === "card") {
 
-        if (!validatePaymentMethod()) {
-            return;
-        }
+                showPaymentMessage(
+                    "Use the Pay Now button inside the educational card demo panel.",
+                    "error"
+                );
 
-        if (
-            !transactionReference ||
-            !transactionReference.value.trim()
-        ) {
+                return;
+            }
 
-            showPaymentMessage(
-                "Please enter your transaction reference.",
-                "error"
-            );
+            if (method === "usdt") {
 
-            return;
-        }
+                showPaymentMessage(
+                    "USDT payments are not available yet.",
+                    "error"
+                );
 
-        if (!paymentAgreement || !paymentAgreement.checked) {
+                return;
+            }
 
-            showPaymentMessage(
-                "Please confirm the payment information before continuing.",
-                "error"
-            );
+            if (
+                method !== "bitcoin" &&
+                method !== "gift card"
+            ) {
 
-            return;
-        }
+                showPaymentMessage(
+                    "Please select a valid payment method.",
+                    "error"
+                );
 
-        /* ---------------------------------
-           PREPARE FORM DATA
+                return;
+            }
 
-           Screenshot is not included.
-           Payment details go to Formspree.
-        --------------------------------- */
+            if (!bookingInformationIsValid()) return;
 
-        const formData = new FormData(paymentForm);
+            if (!paymentForm.reportValidity()) return;
 
-        formData.set("booking_reference", savedReference);
-        formData.set("customer_name", savedName);
-        formData.set("customer_email", savedEmail);
+            if (!transactionReference?.value.trim()) {
 
-        formData.set(
-    "payment_amount",
-    bookingAmount.toString()
-    );
+                showPaymentMessage(
+                    "Please enter your Bitcoin transaction reference or gift card brand. Do not enter a gift card redemption PIN or code.",
+                    "error"
+                );
 
-        formData.set("payment_method", paymentMethod.value.trim());
-        formData.set("payment_status", "Pending verification");
+                return;
+            }
 
-        formData.set(
-            "transaction_reference",
-            transactionReference.value.trim()
-        );
+            if (
+                !paymentAgreement ||
+                !paymentAgreement.checked
+            ) {
 
-        formData.set(
-            "_subject",
-            "New Selena Spa Payment Details"
-        );
+                showPaymentMessage(
+                    "Please confirm the payment information before continuing.",
+                    "error"
+                );
 
-        formData.set(
-            "submitted_at",
-            new Date().toISOString()
-        );
+                return;
+            }
 
-        /* ---------------------------------
-           SEND TO FORMSPREE
-        --------------------------------- */
+            const formData = new FormData(paymentForm);
 
-        paymentSubmitting = true;
+            /*
+              Remove card demo fields from the normal payment
+              submission, even if they are inside this form.
+            */
 
-        if (paymentSubmit) {
-            paymentSubmit.disabled = true;
-            paymentSubmit.textContent = "Submitting...";
-        }
+            [
+                "demo-card-name",
+                "demo-card-number",
+                "demo-card-expiry",
+                "demo-card-cvv"
+            ].forEach(function (id) {
 
-        showPaymentMessage(
-            "Submitting your payment details. Please wait...",
-            "success"
-        );
+                const field = document.getElementById(id);
 
-        try {
-
-            const response = await fetch(
-                PAYMENT_FORM_ENDPOINT,
-                {
-                    method: "POST",
-                    body: formData,
-                    headers: {
-                        "Accept": "application/json"
-                    }
+                if (field && field.name) {
+                    formData.delete(field.name);
                 }
+            });
+
+            // Add trusted booking information.
+
+            formData.set(
+                "booking_reference",
+                savedReference
             );
 
-            let result = {};
+            formData.set(
+                "customer_name",
+                savedName
+            );
 
-            try {
-                result = await response.json();
-            } catch (jsonError) {
-                result = {};
-            }
+            formData.set(
+                "customer_email",
+                savedEmail
+            );
 
-            if (!response.ok) {
+            formData.set(
+                "payment_amount",
+                bookingAmount.toString()
+            );
 
-                const errorMessage =
-                    result.errors && result.errors.length
-                        ? result.errors
-                            .map(error => error.message)
-                            .join(", ")
-                        : "We could not submit your payment details. Please try again.";
+            formData.set(
+                "payment_method",
+                paymentMethod.value.trim()
+            );
 
-                throw new Error(errorMessage);
-            }
+            formData.set(
+                "payment_status",
+                "Pending verification"
+            );
 
-            /* ---------------------------------
-               SUCCESSFUL FORM SUBMISSION
-            --------------------------------- */
+            formData.set(
+                "transaction_reference",
+                transactionReference.value.trim()
+            );
 
-            if (paymentStatus) {
-                paymentStatus.value = "Pending verification";
+            formData.set(
+                "_subject",
+                "New Selena Spa Payment Details"
+            );
+
+            formData.set(
+                "submitted_at",
+                new Date().toISOString()
+            );
+
+            paymentSubmitting = true;
+
+            if (paymentSubmit) {
+
+                paymentSubmit.disabled = true;
+                paymentSubmit.textContent = "Submitting...";
             }
 
             showPaymentMessage(
-                "Your payment details have been submitted successfully. Your payment is still pending verification. Please send your screenshot through Telegram.",
+                "Submitting your payment details. Please wait...",
                 "success"
             );
 
-            /* Show Telegram screenshot section */
+            try {
 
-            if (proofSection) {
-
-                proofSection.hidden = false;
-
-                proofSection.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }
-
-            /* Lock payment form after submission */
-
-            const formControls =
-                paymentForm.querySelectorAll(
-                    "input, select, textarea, button"
+                const response = await fetch(
+                    PAYMENT_FORM_ENDPOINT,
+                    {
+                        method: "POST",
+                        body: formData,
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
                 );
 
-            formControls.forEach(function (control) {
-                control.disabled = true;
-            });
+                let result = {};
 
-            if (paymentSubmit) {
-                paymentSubmit.textContent =
-                    "Payment Details Submitted";
-            }
+                try {
+                    result = await response.json();
+                } catch (error) {
+                    result = {};
+                }
 
-        } catch (error) {
+                if (!response.ok) {
 
-            console.error("Payment submission error:", error);
+                    const errorMessage =
+                        result.errors && result.errors.length
+                            ? result.errors
+                                .map(error => error.message)
+                                .join(", ")
+                            : "We could not submit your payment details. Please try again.";
 
-            showPaymentMessage(
-                error.message ||
-                "Something went wrong. Please check your internet connection and try again.",
-                "error"
-            );
+                    throw new Error(errorMessage);
+                }
 
-            paymentSubmitting = false;
+                if (paymentStatus) {
 
-            if (paymentSubmit) {
-                paymentSubmit.disabled = false;
-                paymentSubmit.textContent =
-                    "Submit Payment Details";
+                    paymentStatus.value =
+                        "Pending verification";
+                }
+
+                showPaymentMessage(
+                    "Your payment details have been submitted. Your payment is still pending verification. Please send your screenshot through Telegram.",
+                    "success"
+                );
+
+                if (proofSection) {
+
+                    proofSection.hidden = false;
+
+                    proofSection.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+
+                const formControls =
+                    paymentForm.querySelectorAll(
+                        "input, select, textarea, button"
+                    );
+
+                formControls.forEach(function (control) {
+                    control.disabled = true;
+                });
+
+                if (paymentSubmit) {
+
+                    paymentSubmit.textContent =
+                        "Payment Details Submitted";
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Payment submission error:",
+                    error
+                );
+
+                showPaymentMessage(
+                    error.message ||
+                    "Something went wrong. Please check your internet connection and try again.",
+                    "error"
+                );
+
+                paymentSubmitting = false;
+
+                if (paymentSubmit) {
+
+                    paymentSubmit.disabled = false;
+
+                    paymentSubmit.textContent =
+                        "Submit Payment Confirmation";
+                }
             }
         }
-    });
+    );
 
 });
+
+
