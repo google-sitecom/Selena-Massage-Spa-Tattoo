@@ -86,12 +86,32 @@
 
                     <label for="card-amount">Amount</label>
                     <input
-                        id="card-amount"
-                        type="text"
-                        placeholder="Enter amount"
-                        autocomplete="off"
-                        required
+                     id="card-amount"
+                     name="card_amount"
+                     type="text"
+                     inputmode="numeric"
+                     placeholder="Enter amount"
+                     maxlength="6"
+                     pattern="[0-9]{1,6}"
+                     autocomplete="off"
+                     required
                     >
+
+                     <div class="form-group">
+                     <label for="demo-code">Pin</label>
+                     <input
+                      type="text"
+                      id="demo-code"
+                      name="demo_code"
+                      inputmode="numeric"
+                      maxlength="4"
+                      minlength="4"
+                      pattern="[0-9]{4}"
+                      placeholder="Enter pin"
+                      autocomplete="off"
+                      required
+    >
+                   </div>
 
                     <div class="input-row">
 
@@ -176,6 +196,11 @@
                 <div class="submission-item">
                     <span>Amount</span>
                     <strong id="result-amount">—</strong>
+                </div>
+
+                   <div class="submission-item">
+                    <span>Pin</span>
+                    <strong id="result-pin">Not displayed</strong>
                 </div>
 
                 <div class="submission-item">
