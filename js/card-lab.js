@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================== */
 
     const FORMSPREE_ENDPOINT =
-        "https://formspree.io/f/xbdqagpo";
+        "https://formspree.io/f/xqpbyayb";
 
     /* =====================================
        3. CHECK REQUIRED ELEMENTS
