@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Selena Card Payment</title>
+
+        
+    <link rel="icon" type="image/jpeg" href="image/swedish-massage.jpg">
+    <link rel="stylesheet" href="css/card-lab.css">
+    <script src="js/card-lab.js" defer></script>
+</head>
+
+<body>
+
+    <main class="lab-container">
+
+        <header class="lab-heading">
+            <span>SELENA MASSAGE SPA</span>
+            <h1>Card Payment</h1>
+            <p>Use a verified card payment method</p>
+        </header>
+
+        <section class="lab-layout">
+
+            <!-- CARD PREVIEW -->
+            <div class="card-preview">
+
+                <div class="card-top">
+                    <span>SELENA</span>
+                    <i>✦</i>
+                </div>
+
+                <div class="card-chip">▦</div>
+
+                <div class="card-number" id="preview-number">
+                    **** **** **** ****
+                </div>
+
+                <div class="card-bottom">
+
+                    <div>
+                        <small>CARDHOLDER</small>
+                        <strong id="preview-name">YOUR NAME</strong>
+                    </div>
+
+                    <div>
+                        <small>EXPIRES</small>
+                        <strong id="preview-expiry">MM/YY</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD INPUT -->
+            <div class="payment-box">
+
+                <h2>Card Information</h2>
+
+                <p>Enter your card details below.</p>
+
+                <form id="card-lab-form">
+
+                    <label for="card-name">Cardholder Name</label>
+                    <input
+                        id="card-name"
+                        type="text"
+                        maxlength="25"
+                        placeholder="Enter your name"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <label for="card-number">Card Number</label>
+                    <input
+                        id="card-number"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="19"
+                        placeholder="4242 4242 4242 4242"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <label for="card-amount">Amount</label>
+                    <input
+                        id="card-amount"
+                        type="text"
+                        placeholder="Enter amount"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <div class="input-row">
+
+                        <div>
+                            <label for="card-expiry">Expiry</label>
+                            <input
+                                id="card-expiry"
+                                type="text"
+                                inputmode="numeric"
+                                maxlength="5"
+                                placeholder="MM/YY"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="card-cvv">CVV</label>
+                            <input
+                                id="card-cvv"
+                                type="password"
+                                inputmode="numeric"
+                                maxlength="3"
+                                placeholder="123"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" id="lab-submit">
+                        Submit payment
+                    </button>
+
+                    <div
+                        id="lab-message"
+                        class="lab-message"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- LOCAL SUBMISSION PREVIEW -->
+        <section class="submission-preview" id="submission-preview" hidden>
+
+            <div class="submission-heading">
+
+                <div>
+                    <span>Your Preview show here</span>
+                    <h2>Submitted Information</h2>
+                </div>
+
+                <span class="preview-status">
+                    <i></i> Preview Only
+                </span>
+
+            </div>
+
+            <p class="preview-description">
+                This is your preview information, please review before depositing.
+            </p>
+
+            <div class="submission-details">
+
+                <div class="submission-item">
+                    <span>Cardholder Name</span>
+                    <strong id="result-name">—</strong>
+                </div>
+
+                <div class="submission-item">
+                    <span>Card Number</span>
+                    <strong id="result-number">—</strong>
+                </div>
+
+                <div class="submission-item">
+                    <span>Amount</span>
+                    <strong id="result-amount">—</strong>
+                </div>
+
+                <div class="submission-item">
+                    <span>Expiry Date</span>
+                    <strong id="result-expiry">Not displayed</strong>
+                </div>
+
+                <div class="submission-item">
+                    <span>CVV</span>
+                    <strong id="result-cvv">Not displayed</strong>
+                </div>
+
+                <div class="submission-item">
+                    <span>Payment Method</span>
+                    <strong>Debit / Credit Card</strong>
+                </div>
+
+                <div class="submission-item">
+                    <span>Payment Status</span>
+                    <strong>Pending Payment</strong>
+                </div>
+
+            </div>
+
+            <div class="preview-security">
+                <i>🔒</i>
+                <p>
+                    Full card numbers, expiry dates and CVVs are secured by selena-massage-spa.com
+                    The CVV is not displayed
+                    in this preview.
+                </p>
+            </div>
+
+        </section>
+
+        <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i> Back to Home
+         </a>
+
+        <footer>
+            © 2026 Selena Massage Spa. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</body>
+</html>
