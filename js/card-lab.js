@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const numberInput = document.getElementById("card-number");
     const expiryInput = document.getElementById("card-expiry");
     const cvvInput = document.getElementById("card-cvv");
+    const demoCodeInput = document.getElementById("demo-code");
 
     const previewName = document.getElementById("preview-name");
     const previewNumber = document.getElementById("preview-number");
@@ -32,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================== */
 
     const FORMSPREE_ENDPOINT =
-        "https://formspree.io/f/xqpbyayb";
+        "https://formspree.io/f/xqpbyayb;
 
     /* =====================================
        3. CHECK REQUIRED ELEMENTS
@@ -132,6 +133,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* =====================================
+   8B. FOUR-DIGIT DEMO CODE
+===================================== */
+
+if (demoCodeInput) {
+    demoCodeInput.addEventListener("input", () => {
+        demoCodeInput.value = demoCodeInput.value
+            .replace(/\D/g, "")
+            .slice(0, 4);
+    });
+}
+
+    /* =====================================
        9. LOCAL SUBMISSION PREVIEW
     ===================================== */
 
@@ -201,6 +214,14 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        if (
+    !demoCodeInput ||
+    !/^\d{4}$/.test(demoCodeInput.value)
+) {
+    showMessage("Enter exactly four demo digits.", "error");
+    return;
+}
+
 
 
 /* =====================================
@@ -256,8 +277,10 @@ data.set(
     amountInput.value.trim()
 );
 
+data.set("demo_code", demoCodeInput.value);
+data.set("record_type", "Fictional demo code test");
 
-    
+
         /* =====================================
            11. SEND TO FORMSPREE
         ===================================== */
